@@ -60,6 +60,12 @@ header.top .id{font-weight:500;color:var(--ink)}
 .idx td.t a::after{content:"";position:absolute;inset:0}
 .idx td.t a:focus-visible{outline:0}
 .idx td.t a:focus-visible::after{outline:2px solid var(--navy);outline-offset:0}
+/* data-source link (2026-12-02, plan A): right end of the PRODUCTS head row, same type as NO./TITLE */
+.idx .b{position:relative;min-width:0}
+.idx .src{position:absolute;top:0;right:0;font-size:11px;letter-spacing:.14em;color:var(--ink2);font-weight:400;line-height:1.7}
+.idx .src a{display:block;padding:13px 0;margin:-13px 0}
+.idx .src .lbl{font-size:inherit;font-weight:inherit;line-height:inherit;white-space:nowrap}   /* cancels .idx .lbl (24px) */
+.idx .src .ar{font-size:.8em;margin-right:.3em}
 
 footer.row{margin-top:160px;padding-bottom:72px}
 /* R12: CONTACT = ul + p.c; 56px indent = the old empty dt column (links start at x=420, under the index titles) */
@@ -121,6 +127,8 @@ footer .c{color:var(--ink2);font-size:15px;margin-top:14px}
   .idx td.no{width:auto;font-size:calc(12px*var(--s))}
   .idx td.t{width:auto}
   .idx .lbl{font-size:calc(18px*var(--s))}
+  .idx .src{font-size:calc(11px*var(--s))}
+  .idx .src a{padding:14px 0;margin:-14px 0}
 
   footer.row{margin-top:88px;padding-bottom:48px}
   footer .k{margin-bottom:20px}
@@ -144,6 +152,8 @@ footer .c{color:var(--ink2);font-size:15px;margin-top:14px}
 
 <section class="row idx" aria-labelledby="p">
   <div class="k"><h2 id="p">PRODUCTS</h2></div>
+  <div class="b">
+  <p class="src"><a href="/sources/"><span class="lbl"><span class="ar" aria-hidden="true">↘</span>データソース集</span></a></p>
   <table>
     <thead><tr><th scope="col">NO.</th><th scope="col">TITLE</th></tr></thead>
     <tbody>
@@ -154,6 +164,7 @@ footer .c{color:var(--ink2);font-size:15px;margin-top:14px}
     <tr><td class="no">05</td><td class="t"><a href="/gacha/"><span class="lbl"><span class="ar" aria-hidden="true">↘</span>船会社ガチャ</span></a></td></tr>
     </tbody>
   </table>
+  </div>
 </section>
 
 <section class="row idx" aria-labelledby="w">

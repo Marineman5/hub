@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>船会社ガチャの出典｜データソース集｜marineman5</title>
+<meta property="og:title" content="船会社ガチャの出典｜データソース集｜marineman5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://me.marineman5.com/sources/ship-company-gacha/">
+<link rel="canonical" href="https://me.marineman5.com/sources/ship-company-gacha/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../sources.css">
+</head>
+<body>
+<header class="top"><a href="https://me.marineman5.com/">‹ Home</a></header>
+
+<main>
+  <a class="back" href="../">‹ データソース集</a>
+  <h1 class="sub">船会社ガチャ</h1>
+
+  <section class="k">
+    <h2>目次</h2>
+    <ul class="toc">
+      <li><a href="#enwiki-categories"><span class="g">収集</span>Wikipedia英語版のカテゴリ</a></li>
+      <li><a href="#jawiki-category"><span class="g">収集</span>Wikipedia日本語版のカテゴリ「日本の海運業者」</a></li>
+      <li><a href="#wikipedia-articles"><span class="g">個別判断</span>Wikipediaの記事本文（英語版・日本語版）</a></li>
+      <li><a href="#wikidata"><span class="g">国・解散</span>Wikidata</a></li>
+    </ul>
+  </section>
+
+  <section class="k">
+    <h2>出典</h2>
+    <div class="cards">
+
+      <article class="card" id="enwiki-categories">
+        <div class="head"><h3>Wikipedia英語版のカテゴリ「Shipping companies」ほか</h3><a class="anc" href="#enwiki-categories" aria-label="このカードへの固定リンク">#</a></div>
+        <span class="tag">ウェブ公開</span>
+        <dl>
+          <div><dt>発行元</dt><dd>Wikipedia（英語版）</dd></div>
+          <div><dt>用途</dt><dd>船会社の候補記事の収集。カテゴリの木を下位までたどった（1,141カテゴリ・16,063ページ）。あわせて「Defunct shipping companies」を解散の判定材料の一つに、「Shipping companies of Japan」を日本の会社の切り分けに使った。</dd></div>
+          <div><dt>入手</dt><dd>MediaWiki APIで取得。<ul class="links"><li><a href="https://en.wikipedia.org/wiki/Category:Shipping_companies">Category:Shipping companies</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Defunct_shipping_companies">Category:Defunct shipping companies</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Shipping_companies_of_Japan">Category:Shipping companies of Japan</a></li></ul></dd></div>
+          <div><dt>注意</dt><dd>カテゴリの木には船・事故・映画など会社でない記事も多く入る。点検と修正を重ねて、ガチャの対象は1,009社に絞った。解散カテゴリにも現役の大手が入るなどの誤りがあり、解散の判定はこのカテゴリだけに頼っていない。記事本文のライセンスはCC BY-SA 4.0（ガチャは記事名とリンクのみを使う）。</dd></div>
+          <div><dt>取得</dt><dd><span class="date">2026-12-01</span>〜<span class="date">12-02</span>（ライセンスの確認 <span class="date">2026-12-02</span>）</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" id="jawiki-category">
+        <div class="head"><h3>Wikipedia日本語版のカテゴリ「日本の海運業者」</h3><a class="anc" href="#jawiki-category" aria-label="このカードへの固定リンク">#</a></div>
+        <span class="tag">ウェブ公開</span>
+        <dl>
+          <div><dt>発行元</dt><dd>Wikipedia（日本語版）</dd></div>
+          <div><dt>用途</dt><dd>日本の船会社の候補記事の収集（24カテゴリ・1,028ページ）。日本語版の記事がある会社は、日本語版の記事にリンクしている。</dd></div>
+          <div><dt>入手</dt><dd>MediaWiki APIで取得。<a href="https://ja.wikipedia.org/wiki/Category:%E6%97%A5%E6%9C%AC%E3%81%AE%E6%B5%B7%E9%81%8B%E6%A5%AD%E8%80%85">Category:日本の海運業者</a></dd></div>
+          <div><dt>注意</dt><dd>日本語版には「海運会社」「船会社」という名前のカテゴリはなく、これが入口になる。英語版・日本語版のどちらにも記事がない会社（他言語版のみの会社）は対象外。記事本文のライセンスはCC BY-SA 4.0。</dd></div>
+          <div><dt>取得</dt><dd><span class="date">2026-12-01</span>〜<span class="date">12-02</span>（ライセンスの確認 <span class="date">2026-12-02</span>）</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" id="wikipedia-articles">
+        <div class="head"><h3>Wikipediaの記事本文（英語版・日本語版）</h3><a class="anc" href="#wikipedia-articles" aria-label="このカードへの固定リンク">#</a></div>
+        <span class="tag">ウェブ公開</span>
+        <dl>
+          <div><dt>発行元</dt><dd>Wikipedia（英語版・日本語版）</dd></div>
+          <div><dt>用途</dt><dd>規則で決まらない会社の個別判断。会社かどうか、今も運航しているかの判断と、Wikidataで国が決まらない194社の本社所在国（記事の導入部・infoboxの本社欄）。</dd></div>
+          <div><dt>入手</dt><dd>MediaWiki API（導入部の抜粋・記事のソース）で取得。</dd></div>
+          <div><dt>注意</dt><dd>根拠はWikipediaの記述のみで、各社への直接の確認はしていない。記事に本社の記述がないなど、国を決められなかった19社は国・地域を付けていない。記事本文のライセンスはCC BY-SA 4.0。</dd></div>
+          <div><dt>取得</dt><dd class="date">2026-12-02</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" id="wikidata">
+        <div class="head"><h3>Wikidata（国・本社所在地・解散日）</h3><a class="anc" href="#wikidata" aria-label="このカードへの固定リンク">#</a></div>
+        <span class="tag">ウェブ公開</span>
+        <dl>
+          <div><dt>発行元</dt><dd>Wikidata</dd></div>
+          <div><dt>用途</dt><dd>国・地域の振り分け（P17 国、P159 本社所在地）。解散の判定材料の一つ（P576 解散日）。</dd></div>
+          <div><dt>入手</dt><dd>Wikidata APIで取得。<a href="https://www.wikidata.org/">Wikidata</a></dd></div>
+          <div><dt>注意</dt><dd>構造化データはCC0。国はP17とP159が一致するもの等を規則で決めており、多くは記事本文で個別に確かめていない（登記地と実際の本社がずれる可能性がある）。地域の区分は国連の地理区分をもとにした独自の対応表。</dd></div>
+          <div><dt>取得</dt><dd><span class="date">2026-12-02</span>（ライセンスの確認 <span class="date">2026-12-02</span>）</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>出典ごとの入手条件と確認日は各カードに記載。<br><a href="https://me.marineman5.com/">‹ Home</a></footer>
+</body>
+</html>
