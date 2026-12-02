@@ -1,4 +1,4 @@
-/* データソース集（案2・カード型）。値はモック mock-2o/preview.html（2026-12-02 承認）から。モック専用の画面切替は除いた */
+/* データソース集（案2・カード型）。値は 2026-12-02 承認のモックから。モック専用の画面切替は除いた */
 :root{--ink:#1A1A1A;--ink2:#4D4D4D;--ink3:#767676;--rule:#CCCCCC;--hair:#E6E6E6;--bg:#F2F2F2;
   --p1:#083191;--navy:#093BAE;--blue:#1D5BED;--pale:#C6D4F6;--pad:21px}
 *{box-sizing:border-box;margin:0;padding:0}
