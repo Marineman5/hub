@@ -235,7 +235,7 @@ window.GACHA_UI = (function () {
   }
   function loadTally() {
     if (!window.fetch) return;
-    fetch(GC + '/counter/' + encodeURIComponent(DRAW) + '.json?start=2026-11-23').then(function (r) {
+    fetch(GC + '/counter/' + encodeURIComponent(DRAW) + '.json?start=2026-11-21').then(function (r) {
       if (!r.ok) throw 0;
       return r.json();
     }).then(function (j) {
