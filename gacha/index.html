@@ -67,6 +67,10 @@ footer a{display:inline-block;padding:12px 0;margin-top:4px;color:var(--ink);fon
 @media (hover:hover){.tolist:hover{text-decoration:underline}}
 .tile.wide{flex-direction:row;align-items:center;min-height:56px}
 .tile.wide .lbl{font-size:16px}.tile.wide .n{margin-left:auto}.tile.wide .ar{float:none;margin-left:12px}
+.ttl{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tally{flex:none;color:var(--p1);font-size:14px;font-weight:500;line-height:1;white-space:nowrap}
+.tally .v{margin-left:6px;font-size:20px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tally .u{margin-left:2px}
 </style>
 </head>
 <body>
@@ -191,7 +195,46 @@ window.GACHA_UI = (function () {
       if (pressed) { pressed.classList.remove('is-pressed'); pressed.removeAttribute('aria-busy'); pressed = null; }
       say('開かない場合は、もう一度押してください。');
     }, 6000));
+    countDraw();
     go(p[randInt(p.length)]);
+  }
+  // ---- draw tally (GoatCounter). Sent before leaving; never allowed to block the draw.
+  var GC = 'https://marineman5.goatcounter.com', DRAW = 'gacha/draw', tally = null;   // event paths have no leading '/'
+  function countDraw() {
+    try {
+      // no_session: every draw counts toward the total, not only a visitor's first one
+      var gc = window.goatcounter, ev = { path: DRAW, title: '船会社ガチャ：抽選', event: true, no_session: true };
+      if (gc && gc.count) { gc.count(ev); return; }   // count.js sends with navigator.sendBeacon
+      // count.js (async) not loaded yet: send the same hit ourselves (beacon, else keepalive fetch)
+      if (location.protocol !== 'https:') return;
+      var u = GC + '/count?p=' + encodeURIComponent(DRAW) + '&t=' + encodeURIComponent(ev.title) +
+        '&e=true&ns=true&s=' + screen.width + '&rnd=' + Math.random().toString(36).substr(2, 5);
+      if (navigator.sendBeacon && navigator.sendBeacon(u)) return;
+      if (window.fetch) fetch(u, { method: 'POST', keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(function () {});
+    } catch (e) {}
+  }
+  // Public visitor counter; on any failure (setting off -> 403, no event yet -> 404, bad JSON) nothing is shown.
+  function showTally() {
+    var h1 = tally != null && view.querySelector('h1:not(.region)');
+    if (!h1 || h1.parentNode.className === 'ttl') return;
+    var row = el('div', 'ttl'), s = el('span', 'tally', '累計');
+    s.appendChild(el('span', 'v', fmt(tally))); s.appendChild(el('span', 'u', '回'));
+    h1.parentNode.insertBefore(row, h1); row.appendChild(h1); row.appendChild(s);
+  }
+  function loadTally() {
+    if (!window.fetch) return;
+    fetch(GC + '/counter/' + encodeURIComponent(DRAW) + '.json').then(function (r) {
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then(function (j) {
+      // count is a non-negative integer string, "1,234"; the thousands separator follows the site's number format
+      var c = j && j.count;
+      if (typeof c !== 'string' || !/^(\d+|\d{1,3}([,.'   ])\d{3}(\2\d{3})*)$/.test(c)) return;
+      var d = c.replace(/\D/g, '').replace(/^0+(?=\d)/, '');   // kept as a digit string: no rounding
+      if (d.length > 15) return;                                // beyond any plausible total: treat as bad data
+      tally = d;
+      showTally();
+    }).catch(function () {});
   }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -218,6 +261,7 @@ window.GACHA_UI = (function () {
         return { code: rc, name: G.r[rc], n: pool('region', rc).length, open: function () { openRegion(rc); } };
       }).filter(function (x) { return x.n; })
     });
+    showTally();
     rendered = '';
     window.scrollTo(0, st && st.y || 0);
     if (st && st.focus) { var t = view.querySelector('[data-rc="' + st.focus + '"]'); if (t) t.focus({ preventScroll: true }); }
@@ -267,6 +311,7 @@ window.GACHA_UI = (function () {
   window.addEventListener('hashchange', route);
   window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
   route();
+  loadTally();
 })();
 </script>
 <script data-goatcounter="https://marineman5.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
