@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船会社ガチャ</title>
+<meta name="theme-color" content="#F2F2F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A1A;--ink2:#4D4D4D;--ink3:#767676;--rule:#CCCCCC;--hair:#E6E6E6;--bg:#F2F2F2;
+  --p1:#083191;--navy:#093BAE;--blue:#1D5BED;--mid:#6E94ED;--pale:#C6D4F6;--pad:21px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{max-width:640px;margin:0 auto;color:var(--ink);font-family:Inter,"Noto Sans JP",system-ui,sans-serif;
+  font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased;line-height:1.7;padding:0 var(--pad)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+h1[tabindex]:focus{outline:none}
+.no,.n{font-variant-numeric:tabular-nums}
+header.top{padding-top:20px;font-size:12px;color:var(--ink2)}
+header.top a{display:inline-block;min-width:44px;padding:12px 0;margin:-12px 0;font-weight:500;color:var(--ink)}
+h1{font-size:min(26px,calc((100vw - 42px)/15.5));line-height:1.35;font-weight:500;letter-spacing:-.01em;margin-top:36px}
+.dots{display:block;margin-top:16px;max-width:100%;height:auto}
+.draw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:64px;margin-top:20px;
+  padding:0 20px;border-radius:8px;background:var(--p1);color:#fff;font-size:17px;font-weight:600}
+.draw .n{color:#fff;line-height:1;white-space:nowrap}
+.draw .n .v{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.draw .n .u{font-size:13px;font-weight:500;margin-left:2px}
+@media (hover:hover){.draw:hover{background:#0A2A75}}
+.draw:active{background:#061F5C}
+.draw:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.draw.is-pressed{background:#061F5C;box-shadow:inset 0 0 0 2px var(--pale)}
+.note{margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.lead{margin-top:12px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.k{border-top:1px solid var(--rule);padding-top:12px;margin-top:32px}
+.k h2{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--ink)}
+.grid{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;min-height:76px;
+  padding:10px 12px 9px;border:1px solid var(--rule);border-radius:2px}
+.tile .top{display:flex;align-items:baseline;gap:8px;width:100%}
+.tile .no{font-size:12px;color:var(--ink2);flex:none}
+.tile .lbl{font-size:16px;font-weight:500;line-height:1.4}
+.tile .foot{display:flex;align-items:baseline;justify-content:space-between;width:100%;margin-top:6px}
+.tile .n{color:var(--ink2);line-height:1.2;white-space:nowrap}
+.tile .n .v{font-size:16px;font-weight:500;color:var(--p1)}
+.tile .n .u{font-size:11px;margin-left:1px}
+.tile .ar{flex:none;float:right;margin-left:auto;padding-left:8px;font-size:15px;line-height:1;color:var(--ink3)}
+@media (hover:hover){.tile:hover{border-color:var(--navy)}.tile:hover .lbl{color:var(--navy)}}
+.tile:active{background:var(--hair)}
+.tile.is-pressed{background:var(--pale);border-color:var(--p1)}
+.back{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-top:24px;font-size:14px;color:var(--ink2)}
+.back .ar{margin-right:6px}
+@media (hover:hover){.back:hover{color:var(--navy)}}
+h1.region{margin-top:8px}
+#live{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 42px);
+  padding:10px 16px;border-radius:2px;background:var(--ink);color:#fff;font-size:13px;line-height:1.5;z-index:10}
+#live[hidden]{display:none}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding:16px 0 48px;font-size:12px;color:var(--ink2)}
+footer a{display:inline-block;padding:12px 0;margin-top:4px;color:var(--ink);font-size:14px}
+@media (min-width:641px){h1{font-size:32px;margin-top:72px}.dots{margin-top:24px}.draw{margin-top:32px}
+  .k{margin-top:64px}.back{margin-top:40px}h1.region{margin-top:16px}.grid{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.tile,.draw{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header class="top"><a href="https://me.marineman5.com/">‹ Home</a></header>
+<main id="view"></main>
+<div id="live" role="status" aria-live="polite" hidden></div>
+<template id="dots-tpl"><svg class="dots" viewBox="0 0 348 36" width="348" height="36" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6E94ED" d="M5 17h2v2h-2zM17 17h2v2h-2zM101 17h2v2h-2zM113 17h2v2h-2zM125 17h2v2h-2zM137 17h2v2h-2zM161 5h2v2h-2zM173 5h2v2h-2zM185 5h2v2h-2zM197 5h2v2h-2zM269 5h2v2h-2zM281 5h2v2h-2zM293 5h2v2h-2zM305 5h2v2h-2zM329 17h2v2h-2zM341 17h2v2h-2z"/><path fill="#1D5BED" d="M5 29h3v3h-3zM17 29h3v3h-3zM29 29h3v3h-3zM41 29h3v3h-3zM53 29h3v3h-3zM65 29h3v3h-3zM77 29h3v3h-3zM89 29h3v3h-3zM101 29h3v3h-3zM113 29h3v3h-3zM149 17h3v3h-3zM161 17h3v3h-3zM173 17h3v3h-3zM185 29h3v3h-3zM197 29h3v3h-3zM209 5h3v3h-3zM209 29h3v3h-3zM221 5h3v3h-3zM221 29h3v3h-3zM233 5h3v3h-3zM233 29h3v3h-3zM245 5h3v3h-3zM245 29h3v3h-3zM257 5h3v3h-3zM257 29h3v3h-3zM269 29h3v3h-3zM281 29h3v3h-3zM293 17h3v3h-3zM305 17h3v3h-3zM317 17h3v3h-3z"/><path fill="#083191" d="M124 28h4v4h-4zM136 28h4v4h-4zM148 28h4v4h-4zM160 28h4v4h-4zM172 28h4v4h-4zM184 16h4v4h-4zM196 16h4v4h-4zM208 16h4v4h-4zM220 16h4v4h-4zM232 16h4v4h-4zM244 16h4v4h-4zM256 16h4v4h-4zM268 16h4v4h-4zM280 16h4v4h-4zM292 28h4v4h-4zM304 28h4v4h-4zM316 28h4v4h-4zM328 28h4v4h-4zM340 28h4v4h-4z"/></svg></template>
+<footer>データ：Wikipedia／Wikidata。国は本社所在地による。<br><a href="https://me.marineman5.com/">‹ Home</a></footer>
+<script src="data.js"></script>
+<script>
+window.GACHA_UI = (function () {
+  function H() { return window.GACHA_H; }
+  function sec(view, title) {
+    var h = H(), k = h.el('div', 'k'); k.appendChild(h.el('h2', null, title)); view.appendChild(k);
+  }
+  // count = numeral (larger) + unit 社 (smaller), both inline in one span so they share a baseline
+  function count(n) {
+    var h = H(), s = h.el('span', 'n');
+    s.appendChild(h.el('span', 'v', h.fmt(n))); s.appendChild(h.el('span', 'u', '社'));
+    return s;
+  }
+  function drawBtn(label, n, fn, cls) {
+    var h = H(), b = h.button(cls || 'draw', fn);
+    b.appendChild(h.el('span', null, label)); b.appendChild(count(n));
+    return b;
+  }
+  // region and country tiles share this one card: number, name / count, then the arrow kept >=8px apart
+  function tile(i, name, n, fn) {
+    var h = H(), li = h.el('li'), b = h.button('tile', fn), top = h.el('span', 'top'), foot = h.el('span', 'foot');
+    var no = h.el('span', 'no', (i < 9 ? '0' : '') + (i + 1)); no.setAttribute('aria-hidden', 'true');
+    top.appendChild(no); top.appendChild(h.el('span', 'lbl', name));
+    var t = h.el('span', 'ar', '›'); t.setAttribute('aria-hidden', 'true');
+    foot.appendChild(count(n)); foot.appendChild(t);
+    b.appendChild(top); b.appendChild(foot); li.appendChild(b); return { li: li, b: b };
+  }
+  return {
+    top: function (view, m) {
+      var h = H();
+      view.appendChild(h.el('h1', null, document.title));
+      view.appendChild(h.el('p', 'lead', '世界中にどんな船会社があるか覗いてみましょう。'));
+      view.appendChild(document.getElementById('dots-tpl').content.cloneNode(true));
+      view.appendChild(drawBtn('世界全体で引く', m.total, m.drawAll));
+      view.appendChild(drawBtn('日本で引く', m.japan, m.drawJapan));
+      if (m.unknown) view.appendChild(h.el('p', 'note', '本社所在国が不明の' + h.fmt(m.unknown) + '社は、全体の抽選にだけ含まれます。'));
+      sec(view, '地域');
+      var ul = h.el('ul', 'grid');
+      m.regions.forEach(function (r, i) { var t = tile(i, r.name, r.n, r.open); t.b.setAttribute('data-rc', r.code); ul.appendChild(t.li); });
+      view.appendChild(ul);
+    },
+    region: function (view, m) {
+      var h = H(), back = h.button('back', m.back);
+      var ar = h.el('span', 'ar', '‹'); ar.setAttribute('aria-hidden', 'true');
+      back.appendChild(ar); back.appendChild(document.createTextNode('地域の一覧'));
+      view.appendChild(back);
+      var t = h.el('h1', 'region', m.name); t.tabIndex = -1; view.appendChild(t);
+      view.appendChild(drawBtn(m.name + 'で引く', m.n, m.drawRegion));
+      sec(view, '国・地域');
+      var ul = h.el('ul', 'grid');
+      m.countries.forEach(function (c, i) { ul.appendChild(tile(i, c.name, c.n, c.draw).li); });
+      view.appendChild(ul);
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  var G = window.GACHA, K = b64(G.k), view = document.getElementById('view'), live = document.getElementById('live');
+  var busy = false, pressed = null, timers = [], rendered = null, firstRender = true, topY = 0;
+  // Some viewers load this page as a sandboxed / about:blank document, where changing
+  // the session-history URL throws a SecurityError. A throw must never block rendering,
+  // so every history write goes through these guards.
+  function setState(st, url) {
+    try { if (url === undefined) history.replaceState(st, ''); else history.replaceState(st, '', url); }
+    catch (e) { try { history.replaceState(st, ''); } catch (e2) {} }
+  }
+  function pushState(st, url) { try { history.pushState(st, '', url); } catch (e) {} }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function b64(s) { var t = atob(s), a = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; }
+  function go(i) {
+    var a = b64(G.d[i][0]);
+    for (var j = 0; j < a.length; j++) a[j] ^= K[(j + i * 7) % K.length];
+    location.assign(new TextDecoder().decode(a));   // decoded only here, never rendered
+  }
+  function regionOf(cc) { return cc && G.c[cc] ? G.c[cc][1] : null; }
+  function pool(kind, code) {
+    var p = [];
+    for (var i = 0; i < G.d.length; i++) {
+      var cc = G.d[i][1];
+      if (kind === 'all' || (kind === 'japan' && cc === 'JP') || (kind === 'region' && regionOf(cc) === code) || (kind === 'country' && cc === code)) p.push(i);
+    }
+    return p;
+  }
+  function randInt(n) {
+    if (window.crypto && crypto.getRandomValues) {
+      var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+      do { crypto.getRandomValues(a); } while (a[0] >= lim);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+  // ---- press feedback: the pressed button answers at once; a status line appears only if leaving takes long
+  function say(t) { live.textContent = t; live.hidden = !t; }
+  function reset() {
+    timers.forEach(clearTimeout); timers = []; busy = false; say('');
+    if (pressed) { pressed.classList.remove('is-pressed'); pressed.removeAttribute('aria-busy'); pressed = null; }
+  }
+  function draw(btn, kind, code) {
+    if (busy) return;
+    var p = pool(kind, code);
+    if (!p.length) return;
+    reset(); busy = true; pressed = btn;
+    btn.classList.add('is-pressed'); btn.setAttribute('aria-busy', 'true');
+    timers.push(setTimeout(function () { say('記事を開いています…'); }, 1500));
+    timers.push(setTimeout(function () {           // retry becomes possible; the pressed mark stays until then
+      busy = false;
+      if (pressed) { pressed.classList.remove('is-pressed'); pressed.removeAttribute('aria-busy'); pressed = null; }
+      say('開かない場合は、もう一度押してください。');
+    }, 6000));
+    go(p[randInt(p.length)]);
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function button(cls, onClick) {
+    var b = el('button', cls); b.type = 'button';
+    b.addEventListener('click', function () { onClick(b); });
+    return b;
+  }
+  var UI = window.GACHA_UI;
+  function renderTop(st) {
+    view.innerHTML = '';
+    var unknown = pool('all').length - G.d.filter(function (x) { return regionOf(x[1]); }).length;
+    UI.top(view, {
+      total: G.d.length, unknown: unknown,
+      drawAll: function (b) { draw(b, 'all'); },
+      japan: pool('japan').length,
+      drawJapan: function (b) { draw(b, 'japan'); },
+      regions: G.o.map(function (rc) {
+        return { code: rc, name: G.r[rc], n: pool('region', rc).length, open: function () { openRegion(rc); } };
+      }).filter(function (x) { return x.n; })
+    });
+    rendered = '';
+    window.scrollTo(0, st && st.y || 0);
+    if (st && st.focus) { var t = view.querySelector('[data-rc="' + st.focus + '"]'); if (t) t.focus({ preventScroll: true }); }
+  }
+  function renderRegion(rc, focusHeading) {
+    view.innerHTML = '';
+    var counts = {};
+    G.d.forEach(function (x) { if (regionOf(x[1]) === rc) counts[x[1]] = (counts[x[1]] || 0) + 1; });
+    var ccs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || G.c[a][0].localeCompare(G.c[b][0], 'ja'); });
+    UI.region(view, {
+      code: rc, name: G.r[rc], n: pool('region', rc).length,
+      back: function () { backToList(rc); },
+      drawRegion: function (b) { draw(b, 'region', rc); },
+      countries: ccs.map(function (cc) { return { code: cc, name: G.c[cc][0], n: counts[cc], draw: function (b) { draw(b, 'country', cc); } }; })
+    });
+    rendered = 'r=' + rc;
+    window.scrollTo(0, 0);
+    if (focusHeading) { var h = view.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
+  }
+  // ---- history: top -> region is one pushed entry; the in-page "back" pops it instead of pushing a new one
+  function openRegion(rc) {
+    reset();
+    topY = window.scrollY;
+    setState({ v: 'top', y: window.scrollY, focus: rc });
+    pushState({ v: 'region', rc: rc, fromTop: true }, '#r=' + rc);
+    renderRegion(rc, true);
+  }
+  function backToList(rc) {
+    // Do not rely on history.back(): some embedded viewers (e.g. in-app file previews)
+    // do not deliver the popstate for it, which left this button dead. Render the list
+    // directly and replace the current entry so the URL and state stay consistent.
+    reset();
+    setState({ v: 'top', y: topY, focus: rc }, location.pathname + location.search);
+    renderTop({ y: topY, focus: rc });
+    if (!topY) { var t = view.querySelector('[data-rc="' + rc + '"]'); if (t) t.scrollIntoView({ block: 'center' }); }
+  }
+  function route() {
+    var m = /^#r=([A-Z]{2})$/.exec(location.hash), key = m && G.r[m[1]] ? 'r=' + m[1] : '';
+    if (key === rendered) return;
+    reset();
+    if (key) renderRegion(m[1], !firstRender);
+    else renderTop(history.state && history.state.v === 'top' ? history.state : null);
+    firstRender = false;
+  }
+  window.GACHA_H = { el: el, fmt: fmt, button: button };
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', route);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
+  route();
+})();
+</script>
+</body>
+</html>
