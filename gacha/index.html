@@ -63,6 +63,10 @@ footer a{display:inline-block;padding:12px 0;margin-top:4px;color:var(--ink);fon
 @media (min-width:641px){h1{font-size:32px;margin-top:72px}.dots{margin-top:24px}.draw{margin-top:32px}
   .k{margin-top:64px}.back{margin-top:40px}h1.region{margin-top:16px}.grid{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:no-preference){.tile,.draw{transition:background-color .12s,border-color .12s}}
+.tolist{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--p1)}
+@media (hover:hover){.tolist:hover{text-decoration:underline}}
+.tile.wide{flex-direction:row;align-items:center;min-height:56px}
+.tile.wide .lbl{font-size:16px}.tile.wide .n{margin-left:auto}.tile.wide .ar{float:none;margin-left:12px}
 </style>
 </head>
 <body>
@@ -111,6 +115,10 @@ window.GACHA_UI = (function () {
       var ul = h.el('ul', 'grid');
       m.regions.forEach(function (r, i) { var t = tile(i, r.name, r.n, r.open); t.b.setAttribute('data-rc', r.code); ul.appendChild(t.li); });
       view.appendChild(ul);
+      sec(view, '一覧');
+      (function () { var a = h.el('a', 'tile wide'); a.href = '/gacha/list/'; a.style.marginTop = '12px';
+        a.appendChild(h.el('span', 'lbl', '船会社一覧')); a.appendChild(count(m.total));
+        var t = h.el('span', 'ar', '›'); t.setAttribute('aria-hidden', 'true'); a.appendChild(t); view.appendChild(a); })();
     },
     region: function (view, m) {
       var h = H(), back = h.button('back', m.back);
@@ -123,6 +131,8 @@ window.GACHA_UI = (function () {
       var ul = h.el('ul', 'grid');
       m.countries.forEach(function (c, i) { ul.appendChild(tile(i, c.name, c.n, c.draw).li); });
       view.appendChild(ul);
+      (function () { var a = h.el('a', 'tolist'); a.textContent = m.name + 'の' + h.fmt(m.n) + '社の一覧 ›';
+        a.href = '/gacha/list/#r-' + m.code.toLowerCase(); a.style.marginTop = '16px'; view.appendChild(a); })();
     }
   };
 })();
