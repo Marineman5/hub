@@ -199,6 +199,8 @@ window.GACHA_UI = (function () {
     go(p[randInt(p.length)]);
   }
   // ---- draw tally (GoatCounter). Sent before leaving; never allowed to block the draw.
+  // SHOW_TALLY: the single switch for the visible total. false = keep counting draws, but never fetch or show the total.
+  var SHOW_TALLY = false;
   var GC = 'https://marineman5.goatcounter.com', DRAW = 'gacha/draw', tally = null;   // event paths have no leading '/'
   function countDraw() {
     try {
@@ -311,7 +313,7 @@ window.GACHA_UI = (function () {
   window.addEventListener('hashchange', route);
   window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
   route();
-  loadTally();
+  if (SHOW_TALLY) loadTally();
 })();
 </script>
 <script data-goatcounter="https://marineman5.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
